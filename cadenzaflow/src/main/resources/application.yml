@@ -1,0 +1,37 @@
+spring:
+  application:
+    name: cadenzaflow
+  config:
+    import: optional:file:.env[.properties]
+  datasource:
+    url: jdbc:postgresql://${POSTGRES_HOST}:${POSTGRES_PORT}/${CADENZA_DB_NAME}
+    driver-class-name: org.postgresql.Driver
+    username: ${CADENZA_DB_USERNAME}
+    password: ${CADENZA_DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: update
+  security:
+    oauth2:
+      client:
+        registration:
+          cadenzaflow:
+            provider: keycloak
+            client-id: ${KC_CLIENT_ID}
+            client-secret: ${KC_CLIENT_SECRET}
+            authorization-grant-type: client_credentials
+        provider:
+          keycloak:
+            token-uri: ${JWT_ISSUER_URI}/protocol/openid-connect/token
+
+camunda:
+  bpm:
+    webapp:
+      webjar-classpath: /META-INF/resources/webjars/cadenzaflow
+      application-path: /camunda
+    admin-user:
+      id: ${CADENZA_ADMIN_USER_ID}
+      password: ${CADENZA_ADMIN_USER_PASSWORD}
+      firstName: ${CADENZA_ADMIN_USER_FIRSTNAME}
+    authorization:
+      enabled: true  # (önerilir)
