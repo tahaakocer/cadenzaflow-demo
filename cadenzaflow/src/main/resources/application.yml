@@ -34,4 +34,4 @@ camunda:
       password: ${CADENZA_ADMIN_USER_PASSWORD}
       firstName: ${CADENZA_ADMIN_USER_FIRSTNAME}
     authorization:
-      enabled: true  # (önerilir)
+      enabled: true

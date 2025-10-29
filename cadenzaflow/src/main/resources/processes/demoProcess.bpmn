@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:camunda="http://camunda.org/schema/1.0/bpmn" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_1m2hgpd" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.40.0" modeler:executionPlatform="Camunda Platform" modeler:executionPlatformVersion="7.24.0">
+  <bpmn:process id="demoProcess" name="demoProcess" isExecutable="true" camunda:historyTimeToLive="600000">
+    <bpmn:startEvent id="StartEvent_1">
+      <bpmn:outgoing>Flow_0qj2bkz</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="UT_GetNameAndSurname" name="İsim Soyisim Al">
+      <bpmn:extensionElements>
+        <camunda:formData>
+          <camunda:formField id="name" label="Name" type="string" defaultValue="Taha" />
+          <camunda:formField id="lastName" label="lastName" type="string" defaultValue="KOÇER" />
+        </camunda:formData>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_0qj2bkz</bpmn:incoming>
+      <bpmn:outgoing>Flow_0xxv1zt</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:sequenceFlow id="Flow_0qj2bkz" sourceRef="StartEvent_1" targetRef="UT_GetNameAndSurname" />
+    <bpmn:sequenceFlow id="Flow_0xxv1zt" sourceRef="UT_GetNameAndSurname" targetRef="ST_GetFullName" />
+    <bpmn:serviceTask id="ST_GetFullName" name="Get Full Name" camunda:class="com.pia.cadenzaflow.delegate.GenericServiceDelegate" camunda:delegateExpression="com.pia.cadenzaflow.delegate.GenericServiceDelegate">
+      <bpmn:extensionElements>
+        <camunda:field name="serviceName">
+          <camunda:string>http://localhost:8081/example</camunda:string>
+        </camunda:field>
+        <camunda:field name="parameters">
+          <camunda:string>name,lastName</camunda:string>
+        </camunda:field>
+        <camunda:field name="results">
+          <camunda:string>code,message,data</camunda:string>
+        </camunda:field>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_0xxv1zt</bpmn:incoming>
+      <bpmn:incoming>Flow_0n21vuw</bpmn:incoming>
+      <bpmn:outgoing>Flow_120l0c2</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:boundaryEvent id="Event_0tu19ms" attachedToRef="ST_GetFullName">
+      <bpmn:outgoing>Flow_1e5eihm</bpmn:outgoing>
+      <bpmn:errorEventDefinition id="ErrorEventDefinition_1hz41wb" />
+    </bpmn:boundaryEvent>
+    <bpmn:userTask id="Activity_0juw9fi" name="System Error">
+      <bpmn:extensionElements>
+        <camunda:formData>
+          <camunda:formField id="errorMessage" label="error" type="string" />
+        </camunda:formData>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_1e5eihm</bpmn:incoming>
+      <bpmn:outgoing>Flow_0n21vuw</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:sequenceFlow id="Flow_1e5eihm" sourceRef="Event_0tu19ms" targetRef="Activity_0juw9fi" />
+    <bpmn:sequenceFlow id="Flow_0n21vuw" sourceRef="Activity_0juw9fi" targetRef="ST_GetFullName" />
+    <bpmn:sequenceFlow id="Flow_120l0c2" sourceRef="ST_GetFullName" targetRef="Activity_1tuttjj" />
+    <bpmn:userTask id="UT_PrintFullName" name="Full İsmi Göster">
+      <bpmn:extensionElements>
+        <camunda:formData>
+          <camunda:formField id="fullName" label="fullName" type="string" />
+        </camunda:formData>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_02w1agj</bpmn:incoming>
+      <bpmn:outgoing>Flow_051dq11</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="Event_0p5i38q">
+      <bpmn:incoming>Flow_051dq11</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_051dq11" sourceRef="UT_PrintFullName" targetRef="Event_0p5i38q" />
+    <bpmn:sequenceFlow id="Flow_02w1agj" sourceRef="Activity_1tuttjj" targetRef="UT_PrintFullName" />
+    <bpmn:scriptTask id="Activity_1tuttjj" name="a" scriptFormat="javascript" camunda:resultVariable="">
+      <bpmn:incoming>Flow_120l0c2</bpmn:incoming>
+      <bpmn:outgoing>Flow_02w1agj</bpmn:outgoing>
+      <bpmn:script>var stData = execution.getVariable('ST_GetFullName_Results');
+execution.setVariable('fullName', stData.data);</bpmn:script>
+    </bpmn:scriptTask>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="demoProcess">
+      <bpmndi:BPMNShape id="StartEvent_1_di" bpmnElement="StartEvent_1">
+        <dc:Bounds x="182" y="102" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0vqf5xq_di" bpmnElement="UT_GetNameAndSurname">
+        <dc:Bounds x="280" y="80" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0bogj7z_di" bpmnElement="ST_GetFullName">
+        <dc:Bounds x="450" y="80" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_08f04m4" bpmnElement="Activity_0juw9fi">
+        <dc:Bounds x="450" y="210" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0p5i38q_di" bpmnElement="Event_0p5i38q">
+        <dc:Bounds x="952" y="102" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1r1a5gp_di" bpmnElement="UT_PrintFullName">
+        <dc:Bounds x="780" y="80" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0l4kyfw_di" bpmnElement="Activity_1tuttjj">
+        <dc:Bounds x="620" y="80" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0tu19ms_di" bpmnElement="Event_0tu19ms">
+        <dc:Bounds x="502" y="142" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_0qj2bkz_di" bpmnElement="Flow_0qj2bkz">
+        <di:waypoint x="218" y="120" />
+        <di:waypoint x="280" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0xxv1zt_di" bpmnElement="Flow_0xxv1zt">
+        <di:waypoint x="380" y="120" />
+        <di:waypoint x="450" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1e5eihm_di" bpmnElement="Flow_1e5eihm">
+        <di:waypoint x="520" y="178" />
+        <di:waypoint x="520" y="210" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0n21vuw_di" bpmnElement="Flow_0n21vuw">
+        <di:waypoint x="480" y="210" />
+        <di:waypoint x="480" y="160" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_120l0c2_di" bpmnElement="Flow_120l0c2">
+        <di:waypoint x="550" y="120" />
+        <di:waypoint x="620" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_051dq11_di" bpmnElement="Flow_051dq11">
+        <di:waypoint x="880" y="120" />
+        <di:waypoint x="952" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_02w1agj_di" bpmnElement="Flow_02w1agj">
+        <di:waypoint x="720" y="120" />
+        <di:waypoint x="780" y="120" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

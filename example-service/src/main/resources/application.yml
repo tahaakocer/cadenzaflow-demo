@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: example-service
+  config:
+    import: optional:file:.env[.properties]
+  datasource:
+    url: jdbc:postgresql://${POSTGRES_HOST}:${POSTGRES_PORT}/${EXAMPLE_DB_NAME}
+    driver-class-name: org.postgresql.Driver
+    username: ${EXAMPLE_DB_USERNAME}
+    password: ${EXAMPLE_DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: update
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${JWT_ISSUER_URI}
+          jwk-set-uri: ${JWT_ISSUER_URI}/protocol/openid-connect/certs
+
+server:
+  port: 8081
